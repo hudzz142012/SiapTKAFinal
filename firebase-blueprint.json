@@ -1,0 +1,183 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Profil belajar pribadi pengguna termasuk target tanggal TKA, streak harian, total poin, dan ringkasan skor.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "email": { "type": "string", "maxLength": 150 },
+        "examDate": { "type": "string", "maxLength": 10, "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+        "currentStreak": { "type": "integer" },
+        "longestStreak": { "type": "integer" },
+        "lastStudyDate": { "type": "string", "maxLength": 10 },
+        "recentActiveDates": { "type": "array" },
+        "totalAnswered": { "type": "integer" },
+        "totalCorrect": { "type": "integer" },
+        "totalPoints": { "type": "integer" },
+        "city": { "type": "string", "maxLength": 60 },
+        "cityLocked": { "type": "boolean" },
+        "cityLockedAt": { "type": "string", "format": "date-time" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "uid",
+        "displayName",
+        "email",
+        "examDate",
+        "currentStreak",
+        "longestStreak",
+        "lastStudyDate",
+        "recentActiveDates",
+        "totalAnswered",
+        "totalCorrect",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Attempt": {
+      "title": "Attempt",
+      "description": "Catatan jawaban soal yang sudah disimpan pengguna (terkunci permanen).",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "questionId": { "type": "string", "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "subject": { "type": "string", "enum": ["bahasa_indonesia", "matematika"] },
+        "topic": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "selectedOptionIds": { "type": "array" },
+        "isCorrect": { "type": "boolean" },
+        "difficulty": { "type": "integer" },
+        "pointsEarned": { "type": "integer" },
+        "savedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "uid",
+        "questionId",
+        "subject",
+        "topic",
+        "selectedOptionIds",
+        "isCorrect",
+        "savedAt"
+      ]
+    },
+    "WeaknessReport": {
+      "title": "WeaknessReport",
+      "description": "Ringkasan analisis AI terhadap topik terlemah pengguna berdasarkan hasil latihan.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "summary": { "type": "string", "minLength": 1, "maxLength": 1200 },
+        "weakestTopics": { "type": "array" },
+        "recommendedTopic": { "type": "string", "maxLength": 100 },
+        "recommendedSubject": { "type": "string", "enum": ["bahasa_indonesia", "matematika", "semua"] },
+        "recommendedAction": { "type": "string", "minLength": 1, "maxLength": 600 },
+        "studyTip": { "type": "string", "maxLength": 500 },
+        "generatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "uid",
+        "summary",
+        "weakestTopics",
+        "recommendedTopic",
+        "recommendedSubject",
+        "recommendedAction",
+        "studyTip",
+        "generatedAt"
+      ]
+    },
+    "LeaderboardEntry": {
+      "title": "LeaderboardEntry",
+      "description": "Entri publik peringkat pengguna tanpa PII (tanpa email) untuk papan peringkat ambis TKA.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "city": { "type": "string", "maxLength": 60 },
+        "cityLocked": { "type": "boolean" },
+        "isPublic": { "type": "boolean" },
+        "totalPoints": { "type": "integer" },
+        "totalAnswered": { "type": "integer" },
+        "totalCorrect": { "type": "integer" },
+        "currentStreak": { "type": "integer" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "uid",
+        "displayName",
+        "isPublic",
+        "totalPoints",
+        "totalAnswered",
+        "totalCorrect",
+        "currentStreak",
+        "updatedAt"
+      ]
+    },
+    "DailyQuestion": {
+      "title": "DailyQuestion",
+      "description": "Soal TKA hasil generasi AI harian yang dibagi bersama seluruh pengguna.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "subject": { "type": "string", "enum": ["bahasa_indonesia", "matematika"] },
+        "subjectLabel": { "type": "string", "maxLength": 40 },
+        "topic": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "cognitiveLevel": { "type": "string", "maxLength": 100 },
+        "type": { "type": "string", "enum": ["single", "multiple"] },
+        "difficulty": { "type": "integer" },
+        "points": { "type": "integer" },
+        "dateKey": { "type": "string", "maxLength": 10, "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+        "isPublic": { "type": "boolean" },
+        "prompt": { "type": "string", "minLength": 10, "maxLength": 1200 },
+        "options": { "type": "array" },
+        "correctOptionIds": { "type": "array" },
+        "conceptSummary": { "type": "string", "maxLength": 600 },
+        "explanation": { "type": "string", "maxLength": 1200 },
+        "createdBy": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id",
+        "subject",
+        "subjectLabel",
+        "topic",
+        "cognitiveLevel",
+        "type",
+        "difficulty",
+        "points",
+        "dateKey",
+        "isPublic",
+        "prompt",
+        "options",
+        "correctOptionIds",
+        "conceptSummary",
+        "explanation",
+        "createdBy",
+        "createdAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Dokumen profil pribadi (PII terbatas untuk pemilik), target TKA, streak, poin, dan ringkasan skor."
+    },
+    "/users/{userId}/attempts/{attemptId}": {
+      "schema": { "$ref": "#/entities/Attempt" },
+      "description": "Subkoleksi jawaban soal yang sudah disimpan dan terkunci permanen."
+    },
+    "/users/{userId}/reports/{reportId}": {
+      "schema": { "$ref": "#/entities/WeaknessReport" },
+      "description": "Subkoleksi laporan analisis kelemahan belajar dari AI."
+    },
+    "/leaderboard/{userId}": {
+      "schema": { "$ref": "#/entities/LeaderboardEntry" },
+      "description": "Papan peringkat publik tanpa PII (email tidak disimpan di sini)."
+    },
+    "/questions/{questionId}": {
+      "schema": { "$ref": "#/entities/DailyQuestion" },
+      "description": "Bank soal TKA harian hasil generasi AI yang dibagikan untuk semua pengguna."
+    }
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "name": "SiapTKA — Latihan & Tutor AI",
+  "description": "Aplikasi belajar mobile-first untuk persiapan Tes Kemampuan Akademik (TKA) 4 April 2027 dengan latihan Bahasa Indonesia & Matematika, streak harian, diagram skor, dan tutor AI pengunci jawaban.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
